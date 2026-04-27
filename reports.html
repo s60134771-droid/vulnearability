@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Security Reports - ZeroThreat</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<style>
+  :root {
+    --primary-dark: #0a0e1a;
+    --secondary-dark: #0f1526;
+    --card-bg: #141c33;
+    --border-color: #1e2d4f;
+    --accent: #00d4ff;
+    --secondary: #7c3aed;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --text-light: #e2e8f0;
+    --text-muted: #64748b;
+  }
+
+  body {
+    background: var(--primary-dark);
+    color: var(--text-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .navbar {
+    background: rgba(10, 14, 26, 0.95) !important;
+    border-bottom: 1px solid var(--border-color);
+    backdrop-filter: blur(12px);
+    padding: 1rem 2rem !important;
+  }
+
+  .navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .navbar-brand span {
+    color: var(--accent);
+  }
+
+  .nav-link {
+    color: var(--text-muted) !important;
+    transition: all 0.2s;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: var(--accent) !important;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--secondary));
+    border: none;
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.85;
+  }
+
+  .btn-outline-secondary {
+    color: var(--text-light);
+    border-color: var(--border-color);
+  }
+
+  .btn-outline-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background-color: transparent;
+  }
+
+  .page-header {
+    padding: 3rem 0 2rem;
+    background: radial-gradient(ellipse at 30% 50%, rgba(0, 212, 255, 0.1), transparent 60%), var(--secondary-dark);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .page-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+  }
+
+  .filter-section {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .report-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    transition: all 0.3s;
+  }
+
+  .report-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 8px 24px rgba(0, 212, 255, 0.15);
+  }
+
+  .severity-badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  .severity-critical {
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+  }
+
+  .severity-high {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+
+  .severity-medium {
+    background: rgba(0, 212, 255, 0.15);
+    color: #22d3ee;
+    border: 1px solid rgba(0, 212, 255, 0.3);
+  }
+
+  .severity-low {
+    background: rgba(16, 185, 129, 0.15);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+  }
+
+  .cvss-score {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 1.3rem;
+    border: 3px solid;
+  }
+
+  .cvss-critical {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: #ef4444;
+    color: #fca5a5;
+  }
+
+  .cvss-high {
+    background: rgba(245, 158, 11, 0.15);
+    border-color: #f59e0b;
+    color: #fcd34d;
+  }
+
+  .cvss-medium {
+    background: rgba(0, 212, 255, 0.15);
+    border-color: #00d4ff;
+    color: #22d3ee;
+  }
+
+  .tab-button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+    font-weight: 600;
+  }
+
+  .tab-button:hover {
+    color: var(--accent);
+  }
+
+  .tab-button.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .search-input {
+    background: var(--primary-dark);
+    border: 1px solid var(--border-color);
+    color: var(--text-light);
+    border-radius: 8px;
+  }
+
+  .search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 0.2rem rgba(0, 212, 255, 0.25);
+    background: var(--primary-dark);
+    color: var(--text-light);
+  }
+
+  .export-btn {
+    background: linear-gradient(135deg, var(--secondary), var(--accent));
+    border: none;
+    color: #fff;
+  }
+
+  .summary-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .cwe-tag, .owasp-tag {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    background: var(--secondary-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .remediation-section {
+    background: rgba(16, 185, 129, 0.08);
+    border-left: 4px solid var(--success);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+  }
+
+  .proof-of-concept {
+    background: var(--primary-dark);
+    border: 1px solid var(--border-color);
+    padding: 1rem;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    color: #10b981;
+    overflow-x: auto;
+  }
+
+  .nav-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+  }
+
+  body {
+    padding-top: 70px;
+  }
+
+  @media (max-width: 768px) {
+    .page-title {
+      font-size: 1.8rem;
+    }
+    
+    .summary-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark nav-navbar">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="../home.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" style="margin-right: 8px; vertical-align: middle;">
+        <polygon points="14,2 26,8 26,20 14,26 2,20 2,8" fill="none" stroke="#00d4ff" stroke-width="2"/>
+        <polygon points="14,7 21,11 21,17 14,21 7,17 7,11" fill="#00d4ff22" stroke="#7c3aed" stroke-width="1.5"/>
+        <circle cx="14" cy="14" r="3" fill="#00d4ff"/>
+      </svg>
+      Zero<span>Threat</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="home.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="reports.html">Reports</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="history.html">History</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="dashboard.html">Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="settings.html">Settings</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+        <li class="nav-item ms-2">
+          <a class="btn btn-outline-secondary btn-sm" href="login.html">Login</a>
+        </li>
+        <li class="nav-item ms-2">
+          <a class="btn btn-primary btn-sm" href="reports.html">View Reports</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container-lg">
+    <h1 class="page-title">📊 Security Reports</h1>
+    <p class="page-subtitle">Comprehensive vulnerability assessment with CVSS scoring and remediation guidance</p>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="container-lg mt-5">
+  
+  <!-- Summary Statistics -->
+  <div class="summary-stats">
+    <div class="stat-card">
+      <div class="stat-number" style="color: #fca5a5;">3</div>
+      <div class="stat-label">Critical Issues</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" style="color: #fcd34d;">5</div>
+      <div class="stat-label">High Risk</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" style="color: #22d3ee;">4</div>
+      <div class="stat-label">Medium Issues</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" style="color: #6ee7b7;">0</div>
+      <div class="stat-label">Low Priority</div>
+    </div>
+  </div>
+
+  <!-- Filter & Search Section -->
+  <div class="filter-section">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label fw-600 mb-2">Filter by Severity</label>
+        <div class="btn-group w-100" role="group">
+          <button type="button" class="btn btn-outline-secondary tab-button active" onclick="filterReports('all')">All (12)</button>
+          <button type="button" class="btn btn-outline-secondary tab-button" onclick="filterReports('critical')">🔴 Critical (3)</button>
+          <button type="button" class="btn btn-outline-secondary tab-button" onclick="filterReports('high')">🟠 High (5)</button>
+          <button type="button" class="btn btn-outline-secondary tab-button" onclick="filterReports('medium')">🟡 Medium (4)</button>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-600 mb-2">Actions</label>
+        <div class="d-flex gap-2">
+          <input type="text" class="form-control search-input" placeholder="Search findings..." id="searchInput" onkeyup="searchReports()">
+          <button class="btn export-btn" onclick="toast('✓ Report exported as PDF')">📥 Export PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+
+    <!-- HIGH - Weak Password Policy -->
+    <div class="report-card report-high">
+      <div class="row align-items-start mb-3">
+        <div class="col-auto">
+          <div class="cvss-score cvss-high" style="background: rgba(245, 158, 11, 0.15); border-color: #f59e0b; color: #fcd34d;">7.5</div>
+        </div>
+        <div class="col">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <h4 class="mb-0">🟠 Weak Password Policy</h4>
+            <span class="severity-badge severity-high">HIGH</span>
+          </div>
+          <p class="text-muted mb-2">Password requirements do not meet modern security standards. Current minimum is only 6 characters without complexity requirements.</p>
+        </div>
+      </div>
+      
+      <div class="mb-3">
+        <small class="text-muted d-block mb-2"><strong>Affected Area:</strong> /auth/register | <strong>Found:</strong> 4 days ago</small>
+        <div>
+          <span class="cwe-tag">CWE-521</span>
+          <span class="owasp-tag">OWASP A07:2021</span>
+        </div>
+      </div>
+
+      <div class="remediation-section">
+        <strong class="d-block mb-2">✅ Remediation Guidelines:</strong>
+        <ul class="mb-0">
+          <li>Enforce minimum 12 character passwords</li>
+          <li>Require uppercase, lowercase, numbers, and special characters</li>
+          <li>Implement password strength meter</li>
+          <li>Check against common password lists (HIBP API)</li>
+          <li>Enforce regular password rotation (90 days)</li>
+        </ul>
+      </div>
+
+      <div class="mt-3">
+        <button class="btn btn-sm btn-outline-secondary" onclick="toast('✓ Full report details loaded')">View Full Report</button>
+        <button class="btn btn-sm btn-outline-secondary" onclick="toast('✓ Report exported')">Download Details</button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" style="position:fixed;bottom:24px;right:24px;background:#141c33;border:1px solid #00d4ff;color:#e2e8f0;padding:12px 20px;border-radius:10px;font-size:13px;z-index:999;display:none;max-width:300px;box-shadow:0 8px 24px rgba(0,212,255,0.2);"></div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="../assets/js/main.js"></script>
+
+<script>
+function filterReports(severity) {
+  const cards = document.querySelectorAll('.report-card');
+  
+  // Update buttons
+  document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+  
+  // Filter cards
+  cards.forEach(card => {
+    if (severity === 'all') {
+      card.style.display = 'block';
+    } else if (card.classList.contains('report-' + severity)) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+  
+  toast(`✓ Filtered to ${severity.toUpperCase()}`);
+}
+
+function searchReports() {
+  const searchText = document.getElementById('searchInput').value.toLowerCase();
+  const cards = document.querySelectorAll('.report-card');
+  
+  cards.forEach(card => {
+    const text = card.innerText.toLowerCase();
+    if (text.includes(searchText)) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 3000);
+}
+
+// Make tab buttons work
+document.querySelectorAll('.tab-button').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const severity = this.textContent.includes('All') ? 'all' : 
+                     this.textContent.includes('Critical') ? 'critical' :
+                     this.textContent.includes('High') ? 'high' : 'medium';
+    filterReports(severity);
+  });
+});
+</script>
+</body>
+</nav>
+
+
+<!-- Footer -->
+<footer class="footer" style="background: linear-gradient(180deg, rgba(10,14,26,0) 0%, rgba(10,14,26,0.95) 50%, var(--bg) 100%); border-top: 1px solid var(--border); margin-top: 6rem;">
+  <div class="container-fluid px-4 py-5" style="max-width: 1400px; margin: 0 auto;">
+    <div class="row mb-5">
+      <div class="col-md-3 col-sm-6 mb-4">
+        <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem;">Platform</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 0.75rem;"><a href="scanner.html" style="color: var(--muted); text-decoration: none;">🔍 Scanner</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="reports.html" style="color: var(--muted); text-decoration: none;">📊 Reports</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="dashboard.html" style="color: var(--muted); text-decoration: none;">📈 Dashboard</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="history.html" style="color: var(--muted); text-decoration: none;">📅 History</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="settings.html" style="color: var(--muted); text-decoration: none;">⚙️ Settings</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3 col-sm-6 mb-4">
+        <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem;">Products</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 0.75rem;"><a href="reports.html" style="color: var(--muted); text-decoration: none;">Active Vulnerability Scanning</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="reports.html" style="color: var(--muted); text-decoration: none;">Passive Fingerprinting</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="reports.html" style="color: var(--muted); text-decoration: none;">CVSS Scoring</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="settings.html" style="color: var(--muted); text-decoration: none;">RBAC & User Management</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3 col-sm-6 mb-4">
+        <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem;">Solutions</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 0.75rem;"><a href="login.html" style="color: var(--muted); text-decoration: none;">Enterprise</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="login.html" style="color: var(--muted); text-decoration: none;">Small Business</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="login.html" style="color: var(--muted); text-decoration: none;">Security Teams</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="login.html" style="color: var(--muted); text-decoration: none;">Development Teams</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3 col-sm-6 mb-4">
+        <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem;">Resources</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('📚 Documentation coming soon')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Documentation</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('🔌 API Documentation coming soon')" style="color: var(--muted); text-decoration: none; cursor: pointer;">API Reference</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('🎓 Blog coming soon')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Blog</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('📺 Webinars coming soon')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Webinars</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="row mb-4" style="border-top: 1px solid var(--border); padding-top: 2rem;">
+      <div class="col-md-6 mb-4">
+        <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem;">Company</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('📖 About ZeroThreat')" style="color: var(--muted); text-decoration: none; cursor: pointer;">About Us</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('💼 Career opportunities available')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Careers</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('📧 Contact: support@zerothreat.com')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-md-6 mb-4">
+        <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem;">Follow Us</h5>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <a href="https://x.com/zerothreat" target="_blank" title="Twitter/X" style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent); text-decoration: none; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 12px rgba(0, 212, 255, 0.3)'" onmouseout="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">𝕏</a>
+          <a href="https://linkedin.com/company/zerothreat" target="_blank" title="LinkedIn" style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent); text-decoration: none; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 12px rgba(0, 212, 255, 0.3)'" onmouseout="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">in</a>
+          <a href="https://instagram.com/zerothreat" target="_blank" title="Instagram" style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent); text-decoration: none; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 12px rgba(0, 212, 255, 0.3)'" onmouseout="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">📷</a>
+          <a href="https://facebook.com/zerothreat" target="_blank" title="Facebook" style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent); text-decoration: none; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 12px rgba(0, 212, 255, 0.3)'" onmouseout="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">f</a>
+          <a href="https://github.com/zerothreat" target="_blank" title="GitHub" style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent); text-decoration: none; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 12px rgba(0, 212, 255, 0.3)'" onmouseout="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">⚙</a>
+          <a href="https://youtube.com/@zerothreat" target="_blank" title="YouTube" style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent); text-decoration: none; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 12px rgba(0, 212, 255, 0.3)'" onmouseout="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">▶</a>
+          <a href="https://play.google.com/store/apps/details?id=com.zerothreat" target="_blank" title="Google Play Store" style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent); text-decoration: none; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 12px rgba(0, 212, 255, 0.3)'" onmouseout="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">⊙</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top: 1px solid var(--border); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div style="color: var(--muted); font-size: 0.9rem;">© 2026 ZeroThreat®, Inc. All rights reserved.</div>
+      <div style="display: flex; gap: 2rem; flex-wrap: wrap; font-size: 0.9rem;">
+        <a href="#" onclick="toast('📋 Terms & Conditions')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Terms & Conditions</a>
+        <a href="#" onclick="toast('🔒 Privacy Policy')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Privacy Policy</a>
+        <a href="#" onclick="toast('🍪 Cookie Settings')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Cookies</a>
+        <a href="#" onclick="toast('⚖️ Security')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Security</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

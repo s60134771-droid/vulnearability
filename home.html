@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Home - ZeroThreat</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
+    padding: 4rem 0;
+    min-height: 90vh;
+    position: relative;
+    width: 100%;
+    margin: 0;
+    perspective: 1200px;
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+
+  .hero-content {
+    flex: 1;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    animation: slideInLeft 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-50px) rotateY(-10deg);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0) rotateY(0deg);
+    }
+  }
+
+  .hero-visual {
+    flex: 0 0 auto;
+    width: 350px;
+    height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    animation: slideInRight 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    perspective: 1000px;
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(50px) rotateY(10deg);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0) rotateY(0deg);
+    }
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-actions .btn {
+    position: relative;
+    overflow: visible;
+    animation: buttonPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes buttonPulse {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 0 10px rgba(0, 212, 255, 0);
+    }
+  }
+
+  .hero-actions .btn:hover {
+    animation: none;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(0, 212, 255, 0.4);
+  }
+
+  /* Text gradient animation */
+  h1 {
+    background: linear-gradient(135deg, #fff, var(--accent), #fff);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 3s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Floating animation for stats */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+    animation: statsFloat 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.4s both;
+  }
+
+  @keyframes statsFloat {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hstat {
+    animation: statBounce 2s ease-in-out infinite;
+  }
+
+  .hstat:nth-child(1) { animation-delay: 0s; }
+  .hstat:nth-child(2) { animation-delay: 0.2s; }
+  .hstat:nth-child(3) { animation-delay: 0.4s; }
+  .hstat:nth-child(4) { animation-delay: 0.6s; }
+
+  @keyframes statBounce {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Enhanced arrow animation */
+  .arrow {
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .feat-card:hover .arrow {
+    transform: translateX(8px) scale(1.3);
+  }
+
+  .shield-main {
+    width: 240px;
+    height: 280px;
+    background: linear-gradient(135deg, #ff4757, #ff6348);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 60px rgba(255, 71, 87, 0.3);
+    animation: shieldPulse 2s ease-in-out infinite, shield3DRotate 5s ease-in-out infinite;
+  }
+
+  @keyframes shield3DRotate {
+    0%, 100% { transform: perspective(1000px) rotateX(-5deg) rotateY(0deg); }
+    25% { transform: perspective(1000px) rotateX(0deg) rotateY(8deg); }
+    50% { transform: perspective(1000px) rotateX(5deg) rotateY(0deg); }
+    75% { transform: perspective(1000px) rotateX(0deg) rotateY(-8deg); }
+  }
+
+  @keyframes shieldPulse {
+    0%, 100% { box-shadow: 0 20px 60px rgba(255, 71, 87, 0.3); transform: scale(1); }
+    50% { box-shadow: 0 30px 80px rgba(255, 71, 87, 0.5); transform: scale(1.05); }
+  }
+
+  .shield-plus {
+    font-size: 18px;
+    font-weight: 900;
+    color: white;
+    text-align: center;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 5;
+  }
+
+  @keyframes rotatePlus {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .shield-decoration {
+    position: absolute;
+    border-radius: 50%;
+    animation: orbitSpin 8s linear infinite;
+  }
+
+  .shield-decoration:nth-child(1) {
+    width: 320px;
+    height: 320px;
+    border: 2px solid rgba(0, 212, 255, 0.4);
+    animation: orbitSpin 8s linear infinite;
+    box-shadow: inset 0 0 20px rgba(0, 212, 255, 0.2), 0 0 30px rgba(0, 212, 255, 0.2);
+  }
+
+  .shield-decoration:nth-child(2) {
+    width: 380px;
+    height: 380px;
+    border: 2px dashed rgba(124, 58, 237, 0.3);
+    animation: orbitSpin 12s linear infinite reverse;
+    box-shadow: 0 0 40px rgba(124, 58, 237, 0.15);
+  }
+
+  @keyframes orbitSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Cyber security code particles */
+  .security-element {
+    position: absolute;
+    font-size: 12px;
+    font-family: 'Monaco', 'Courier New', monospace;
+    font-weight: bold;
+    color: var(--accent);
+    animation: cyberfloat 4s ease-in-out infinite;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+    opacity: 0.8;
+  }
+
+  .security-element:nth-child(3) { 
+    top: -20px; 
+    right: 60px; 
+    animation-delay: 0s;
+    content: '[ ]; ';
+  }
+
+  .security-element:nth-child(4) { 
+    top: 80px; 
+    left: -60px; 
+    animation-delay: 0.7s;
+    content: '{  }';
+  }
+
+  .security-element:nth-child(5) { 
+    bottom: 30px; 
+    right: -40px; 
+    animation-delay: 1.4s;
+    content: '<>';
+  }
+
+  @keyframes cyberfloat {
+    0% { transform: translateY(0px) rotateZ(0deg); opacity: 0.4; }
+    50% { transform: translateY(-30px) rotateZ(-5deg); opacity: 1; }
+    100% { transform: translateY(0px) rotateZ(0deg); opacity: 0.4; }
+  }
+
+  /* Scanning line effect */
+  .cyber-scan {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.8), transparent);
+    animation: scanLine 3s linear infinite;
+  }
+
+  @keyframes scanLine {
+    0% { top: -50px; opacity: 0; }
+    50% { opacity: 1; }
+    100% { top: 350px; opacity: 0; }
+  }
+
+  /* Rotating data orbits */
+  .cyber-orbit {
+    position: absolute;
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    border-radius: 50%;
+    animation: orbitRotate 6s linear infinite;
+  }
+
+  .cyber-orbit:nth-of-type(6) {
+    width: 200px;
+    height: 200px;
+    animation: orbitRotate 6s linear infinite;
+  }
+
+  .cyber-orbit:nth-of-type(7) {
+    width: 260px;
+    height: 260px;
+    animation: orbitRotate 8s linear infinite reverse;
+  }
+
+  @keyframes orbitRotate {
+    from { transform: rotateZ(0deg); }
+    to { transform: rotateZ(360deg); }
+  }
+
+  /* Lock Animation Styles */
+  .lock-scanner {
+    flex: 1;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .lock-scanner:hover {
+    transform: scale(1.05);
+  }
+
+  .lock-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lock-main {
+    width: 120px;
+    height: 140px;
+    background: linear-gradient(135deg, #00d4ff, #00a8cc);
+    border-radius: 20px 20px 8px 8px;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 212, 255, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.1);
+    animation: lockPulse 2s ease-in-out infinite, lock3DRotate 4s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+  }
+
+  @keyframes lock3DRotate {
+    0%, 100% { transform: perspective(1000px) rotateY(0deg) rotateX(-5deg); }
+    50% { transform: perspective(1000px) rotateY(10deg) rotateX(5deg); }
+  }
+
+  .lock-shackle {
+    position: absolute;
+    width: 80px;
+    height: 90px;
+    border: 3px solid #00d4ff;
+    border-radius: 50px 50px 0 0;
+    border-bottom: none;
+    top: -40px;
+    left: 20px;
+    animation: shackleSway 2s ease-in-out infinite;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+  }
+
+  .lock-keyhole {
+    width: 24px;
+    height: 24px;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), rgba(0,0,0,0.3));
+    border-radius: 50%;
+    position: relative;
+  }
+
+  .lock-keyhole::before {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 12px;
+    background: rgba(0, 0, 0, 0.2);
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+  }
+
+  @keyframes lockPulse {
+    0%, 100% { 
+      box-shadow: 0 20px 60px rgba(0, 212, 255, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.1);
+      transform: scale(1);
+    }
+    50% { 
+      box-shadow: 0 30px 80px rgba(0, 212, 255, 0.6), inset 0 0 30px rgba(255, 255, 255, 0.2);
+      transform: scale(1.08);
+    }
+  }
+
+  @keyframes shackleSway {
+    0%, 100% { transform: rotateZ(-2deg); }
+    50% { transform: rotateZ(2deg); }
+  }
+
+  @keyframes securityPulse {
+    0% { opacity: 0.4; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  .lock-orbit {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    animation: orbitRotate 6s linear infinite;
+  }
+
+  .lock-orbit:nth-child(1) {
+    width: 200px;
+    height: 200px;
+    animation: orbitRotate 6s linear infinite;
+  }
+
+  .lock-orbit:nth-child(2) {
+    width: 280px;
+    height: 280px;
+    animation: orbitRotate 8s linear infinite reverse;
+    border: 2px dashed rgba(124, 58, 237, 0.3);
+  }
+
+  .lock-badge {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 212, 255, 0.1);
+    border: 2px solid rgba(0, 212, 255, 0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    animation: securityPulse 2s ease-in-out infinite;
+    backdrop-filter: blur(10px);
+  }
+
+  .lock-badge:nth-child(3) { top: -20px; left: 50%; transform: translateX(-50%); animation-delay: 0s; }
+  .lock-badge:nth-child(4) { top: 40px; left: -30px; animation-delay: 0.6s; }
+  .lock-badge:nth-child(5) { top: 40px; right: -30px; animation-delay: 1.2s; }
+
+  @media (max-width: 1024px) {
+    .hero {
+      flex-direction: column;
+      gap: 2rem;
+      min-height: auto;
+    }
+    .lock-container {
+      width: 280px;
+      height: 280px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-visual {
+      display: none;
+    }
+    .lock-scanner {
+      display: none;
+    }
+    .hero {
+      padding: 2rem 1rem;
+    }
+  }
+
+  /* Feature Modal Styles */
+  #featureModal {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  #featureModal > div {
+    animation: slideUp 0.3s ease-in-out;
+  }
+
+  @keyframes slideUp {
+    from { 
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .feat-card {
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    perspective: 1000px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .feat-card:hover::before {
+    left: 100%;
+  }
+
+  .feat-card:hover {
+    transform: translateY(-12px) rotateX(5deg) scale(1.05);
+    border-color: var(--accent);
+    box-shadow: 0 20px 60px rgba(0, 212, 255, 0.3);
+  }
+
+  .feat-icon {
+    animation: iconFloat 3s ease-in-out infinite;
+  }
+
+  .feat-card:hover .feat-icon {
+    animation: iconBounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  @keyframes iconFloat {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-8px) scale(1.1); }
+  }
+
+  @keyframes iconBounce {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+  }
+
+  /* 3D Card Flip Animation */
+  @keyframes cardFlip {
+    0% { transform: rotateY(0deg); }
+    100% { transform: rotateY(360deg); }
+  }
+
+  /* Scrollbar styling for modal */
+  #featureModal > div {
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) var(--bg);
+  }
+
+  #featureModal > div::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  #featureModal > div::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+
+  #featureModal > div::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 4px;
+  }
+
+  #featureModal > div::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+    opacity: 0.8;
+  }
+
+  /* Fade in animation for page load */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  #page-home {
+    animation: fadeInUp 0.8s ease-out;
+  }
+
+  /* Parallax scroll effect */
+  .features-grid {
+    animation: slideInUp 0.8s ease-out 0.3s both;
+  }
+
+  @keyframes slideInUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Pulse glow animation */
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
+    50% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.6); }
+  }
+
+  /* Ripple effect on button */
+  @keyframes ripple {
+    0% {
+      transform: scale(0);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(4);
+      opacity: 0;
+    }
+  }
+
+  .btn-primary, .btn-outline {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary:active::after, .btn-outline:active::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: ripple 0.6s ease-out;
+  }
+
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo" onclick="location.href='home.html'">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><polygon points="14,2 26,8 26,20 14,26 2,20 2,8" fill="none" stroke="#00d4ff" stroke-width="2"/><polygon points="14,7 21,11 21,17 14,21 7,17 7,11" fill="#00d4ff22" stroke="#7c3aed" stroke-width="1.5"/><circle cx="14" cy="14" r="3" fill="#00d4ff"/></svg>
+    <span>Zero<span>Threat</span></span>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="location.href='home.html'">Home</button>
+    <button class="nav-link" onclick="location.href='reports.html'">Reports</button>
+    <button class="nav-link" onclick="location.href='history.html'">History</button>
+    <button class="nav-link" onclick="location.href='dashboard.html'">Dashboard</button>
+    <button class="nav-link" onclick="location.href='settings.html'">Settings</button>
+    <button class="nav-link" onclick="location.href='contact.html'">Contact</button>
+  </div>
+  <div class="nav-right">
+    <span style="font-size:12px;color:var(--muted);" id="nav-user"></span>
+    <button class="btn btn-outline" onclick="location.href='login.html'" id="login-btn">Login</button>
+    <button class="btn btn-primary" onclick="location.href='reports.html'">View Reports</button>
+  </div>
+</nav>
+
+<!-- Contact Modal -->
+<div id="contactModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(10,14,26,0.8);backdrop-filter:blur(4px);z-index:1001;align-items:center;justify-content:center;padding:1rem;">
+  <div style="background:var(--bg2);border:2px solid var(--accent);border-radius:16px;max-width:500px;width:100%;padding:2rem;box-shadow:0 20px 60px rgba(0,212,255,0.2);">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.5rem;">
+      <h2 style="color:var(--accent);margin:0;font-size:1.3rem;">📞 Get in Touch</h2>
+      <button onclick="closeContactModal()" style="background:none;border:none;color:var(--accent);font-size:24px;cursor:pointer;">✕</button>
+    </div>
+
+    <!-- Quick Contact Options -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+      
+      <!-- Email Option -->
+      <div onclick="location.href='mailto:support@zerothreat.com'" style="background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.2);border-radius:10px;padding:1.2rem;text-align:center;cursor:pointer;transition:all 0.3s ease;" onmouseover="this.style.background='rgba(0,212,255,0.15)'; this.style.borderColor='var(--accent)'" onmouseout="this.style.background='rgba(0,212,255,0.05)'; this.style.borderColor='rgba(0,212,255,0.2)'">
+        <div style="font-size:28px;margin-bottom:0.5rem;">📧</div>
+        <div style="font-weight:600;color:var(--accent);font-size:0.9rem;">Email Us</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.3rem;">support@zerothreat.com</div>
+      </div>
+
+      <!-- Phone Option -->
+      <div onclick="location.href='tel:+1-800-123-4567'" style="background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.2);border-radius:10px;padding:1.2rem;text-align:center;cursor:pointer;transition:all 0.3s ease;" onmouseover="this.style.background='rgba(0,212,255,0.15)'; this.style.borderColor='var(--accent)'" onmouseout="this.style.background='rgba(0,212,255,0.05)'; this.style.borderColor='rgba(0,212,255,0.2)'">
+        <div style="font-size:28px;margin-bottom:0.5rem;">📱</div>
+        <div style="font-weight:600;color:var(--accent);font-size:0.9rem;">Call Support</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-top:0.3rem;">+1 (800) 123-4567</div>
+      </div>
+
+    </div>
+
+    <!-- Contact Form -->
+    <form onsubmit="submitContact(event)" style="display:flex;flex-direction:column;gap:1rem;">
+      <div>
+        <label style="display:block;color:var(--text);font-size:0.9rem;margin-bottom:0.5rem;font-weight:600;">Full Name</label>
+        <input type="text" placeholder="Your name" required style="width:100%;padding:0.8rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:0.9rem;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+      </div>
+
+      <div>
+        <label style="display:block;color:var(--text);font-size:0.9rem;margin-bottom:0.5rem;font-weight:600;">Email Address</label>
+        <input type="email" placeholder="your@email.com" required style="width:100%;padding:0.8rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:0.9rem;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+      </div>
+
+      <div>
+        <label style="display:block;color:var(--text);font-size:0.9rem;margin-bottom:0.5rem;font-weight:600;">Message</label>
+        <textarea placeholder="How can we help?" required style="width:100%;padding:0.8rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:0.9rem;min-height:100px;resize:vertical;font-family:inherit;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+      </div>
+
+      <button type="submit" style="padding:0.8rem;background:linear-gradient(135deg, var(--accent), #0088cc);border:none;border-radius:8px;color:white;font-weight:600;cursor:pointer;transition:all 0.3s ease;font-size:0.95rem;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">Send Message</button>
+    </form>
+
+    <!-- Additional Info -->
+    <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+      <h4 style="color:var(--text);font-size:0.95rem;margin-bottom:1rem;">📍 Office Locations</h4>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-size:0.85rem;color:var(--muted);">
+        <div>
+          <div style="color:var(--accent);font-weight:600;margin-bottom:0.3rem;">🇺🇸 United States</div>
+          <div>San Francisco, CA<br>New York, NY</div>
+        </div>
+        <div>
+          <div style="color:var(--accent);font-weight:600;margin-bottom:0.3rem;">🌍 Europe</div>
+          <div>London, UK<br>Berlin, Germany</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  @media (max-width: 768px) {
+    /* Contact Navbar Responsive */
+    .navbar {
+      padding: 0.8rem 1rem !important;
+    }
+    
+    .navbar .d-flex {
+      font-size: 0.85rem;
+    }
+
+    .btn-sm {
+      padding: 0.5rem 0.8rem !important;
+      font-size: 0.85rem !important;
+    }
+  }
+</style>
+
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-grid"></div>
+    
+    <!-- Left: Content -->
+    <div class="hero-content">
+      <h1>Detect Threats<br>Before They Strike<br><span class="zt">Zero Threat.</span></h1>
+      <p>Enterprise-grade web application vulnerability scanner with AI-powered detection, CVSS scoring, and automated remediation reports.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="location.href='login.html'" style="padding:12px 28px;font-size:15px;">Get Started Free</button>
+        <button class="btn btn-outline" onclick="location.href='scanner.html'" style="padding:12px 28px;font-size:15px;">Launch Scanner</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-num">90%+</div><div class="hstat-label">Detection Rate</div></div>
+        <div class="hstat"><div class="hstat-num">&lt;5%</div><div class="hstat-label">False Positives</div></div>
+        <div class="hstat"><div class="hstat-num">500</div><div class="hstat-label">/ 15 min</div></div>
+        <div class="hstat"><div class="hstat-num">CVSS 3.1</div><div class="hstat-label">Risk Scoring</div></div>
+      </div>
+    </div>
+
+    <!-- Right: Lock Scanner Animation -->
+    <div class="hero-visual" onclick="location.href='scanner.html'" style="cursor:pointer;">
+      <div class="lock-container">
+        <div class="lock-orbit"></div>
+        <div class="lock-orbit"></div>
+        <div class="lock-main">
+          <div class="lock-shackle"></div>
+          <div class="lock-keyhole"></div>
+        </div>
+        <div class="lock-badge">🔐</div>
+        <div class="lock-badge">✓</div>
+        <div class="lock-badge">⚡</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:4rem 3rem 2rem;animation:fadeInUp 0.8s ease-out 0.2s both;width:100%;">
+    <h2 style="font-size:2.2rem;font-weight:700;background:linear-gradient(135deg, var(--accent), #00a8cc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:slideDown 0.8s ease-out;">Full-Spectrum Security Coverage</h2>
+    <p style="color:var(--muted);margin-top:.8rem;font-size:1.1rem;">Click any feature to explore it</p>
+  </div>
+  <div class="features-grid container-fluid" style="width:100%;max-width:100%;padding:2rem 3rem;display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:2rem;animation:slideInUp 0.8s ease-out 0.4s both;margin:0;">
+    <div class="feat-card card border-1" style="background:linear-gradient(135deg, rgba(0,212,255,0.05), rgba(124,58,237,0.05));border-color:var(--border)!important;cursor:pointer;transition:all 0.4s cubic-bezier(0.68,-0.55,0.265,1.55);" onclick="showFeatureModal('scan')">
+      <div class="card-body" style="padding:2rem;display:flex;flex-direction:column;gap:1rem;">
+        <div class="feat-icon" style="background:#00d4ff15;width:60px;height:60px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2rem;animation:iconFloat 3s ease-in-out infinite;">🔍</div>
+        <h3 class="card-title" style="color:var(--accent);font-weight:700;font-size:1.3rem;margin:0;">Active Vulnerability Scanning</h3>
+        <p class="card-text" style="color:var(--muted);margin:0;flex-grow:1;">SQLi, XSS, SSRF, IDOR, and missing security headers — detected with intelligent payload testing.</p>
+        <div class="arrow" style="color:var(--accent);font-size:1.5rem;transition:transform 0.3s;transform:translateX(0);">→</div>
+      </div>
+    </div>
+    
+    <div class="feat-card card border-1" style="background:linear-gradient(135deg, rgba(124,58,237,0.05), rgba(0,212,255,0.05));border-color:var(--border)!important;cursor:pointer;transition:all 0.4s cubic-bezier(0.68,-0.55,0.265,1.55);" onclick="showFeatureModal('fingerprint')">
+      <div class="card-body" style="padding:2rem;display:flex;flex-direction:column;gap:1rem;">
+        <div class="feat-icon" style="background:#7c3aed15;width:60px;height:60px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2rem;animation:iconFloat 3s ease-in-out infinite;animation-delay:0.3s;">🔬</div>
+        <h3 class="card-title" style="color:var(--accent);font-weight:700;font-size:1.3rem;margin:0;">Passive Fingerprinting</h3>
+        <p class="card-text" style="color:var(--muted);margin:0;flex-grow:1;">Identify web servers, frameworks, CMS, and library versions without triggering alerts.</p>
+        <div class="arrow" style="color:var(--accent);font-size:1.5rem;transition:transform 0.3s;transform:translateX(0);">→</div>
+      </div>
+    </div>
+    
+    <div class="feat-card card border-1" style="background:linear-gradient(135deg, rgba(16,185,129,0.05), rgba(0,212,255,0.05));border-color:var(--border)!important;cursor:pointer;transition:all 0.4s cubic-bezier(0.68,-0.55,0.265,1.55);" onclick="showFeatureModal('cvss')">
+      <div class="card-body" style="padding:2rem;display:flex;flex-direction:column;gap:1rem;">
+        <div class="feat-icon" style="background:#10b98115;width:60px;height:60px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2rem;animation:iconFloat 3s ease-in-out infinite;animation-delay:0.6s;">📊</div>
+        <h3 class="card-title" style="color:var(--accent);font-weight:700;font-size:1.3rem;margin:0;">CVSS v3.1 Reports</h3>
+        <p class="card-text" style="color:var(--muted);margin:0;flex-grow:1;">Executive summaries, PoC details, and remediation steps. Export as PDF, JSON, or HTML.</p>
+        <div class="arrow" style="color:var(--accent);font-size:1.5rem;transition:transform 0.3s;transform:translateX(0);">→</div>
+      </div>
+    </div>
+    
+    <div class="feat-card card border-1" style="background:linear-gradient(135deg, rgba(245,158,11,0.05), rgba(0,212,255,0.05));border-color:var(--border)!important;cursor:pointer;transition:all 0.4s cubic-bezier(0.68,-0.55,0.265,1.55);" onclick="showFeatureModal('history')">
+      <div class="card-body" style="padding:2rem;display:flex;flex-direction:column;gap:1rem;">
+        <div class="feat-icon" style="background:#f59e0b15;width:60px;height:60px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2rem;animation:iconFloat 3s ease-in-out infinite;animation-delay:0.9s;">📅</div>
+        <h3 class="card-title" style="color:var(--accent);font-weight:700;font-size:1.3rem;margin:0;">Scan Scheduling & History</h3>
+        <p class="card-text" style="color:var(--muted);margin:0;flex-grow:1;">Schedule recurring scans and compare diffs between runs to track your security posture.</p>
+        <div class="arrow" style="color:var(--accent);font-size:1.5rem;transition:transform 0.3s;transform:translateX(0);">→</div>
+      </div>
+    </div>
+    
+    <div class="feat-card card border-1" style="background:linear-gradient(135deg, rgba(239,68,68,0.05), rgba(0,212,255,0.05));border-color:var(--border)!important;cursor:pointer;transition:all 0.4s cubic-bezier(0.68,-0.55,0.265,1.55);" onclick="showFeatureModal('dashboard')">
+      <div class="card-body" style="padding:2rem;display:flex;flex-direction:column;gap:1rem;">
+        <div class="feat-icon" style="background:#ef444415;width:60px;height:60px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2rem;animation:iconFloat 3s ease-in-out infinite;animation-delay:1.2s;">📈</div>
+        <h3 class="card-title" style="color:var(--accent);font-weight:700;font-size:1.3rem;margin:0;">Live Dashboard</h3>
+        <p class="card-text" style="color:var(--muted);margin:0;flex-grow:1;">Real-time scan progress, vulnerability trends, and metrics across all your targets.</p>
+        <div class="arrow" style="color:var(--accent);font-size:1.5rem;transition:transform 0.3s;transform:translateX(0);">→</div>
+      </div>
+    </div>
+    
+    <div class="feat-card card border-1" style="background:linear-gradient(135deg, rgba(0,212,255,0.05), rgba(124,58,237,0.05));border-color:var(--border)!important;cursor:pointer;transition:all 0.4s cubic-bezier(0.68,-0.55,0.265,1.55);" onclick="showFeatureModal('rbac')">
+      <div class="card-body" style="padding:2rem;display:flex;flex-direction:column;gap:1rem;">
+        <div class="feat-icon" style="background:#00d4ff15;width:60px;height:60px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2rem;animation:iconFloat 3s ease-in-out infinite;animation-delay:1.5s;">⚙️</div>
+        <h3 class="card-title" style="color:var(--accent);font-weight:700;font-size:1.3rem;margin:0;">RBAC & Safe Scanning</h3>
+        <p class="card-text" style="color:var(--muted);margin:0;flex-grow:1;">Role-based access (Admin/Analyst/Viewer), passive and aggressive scan modes, rate limiting.</p>
+        <div class="arrow" style="color:var(--accent);font-size:1.5rem;transition:transform 0.3s;transform:translateX(0);">→</div>
+      </div>
+    </div>
+  </div>
+
+ 
+
+  
+<div id="toast" style="position:fixed;bottom:24px;right:24px;background:#141c33;border:1px solid var(--accent);color:var(--text);padding:12px 20px;border-radius:10px;font-size:13px;z-index:999;display:none;max-width:300px;"></div>
+
+<!-- Footer -->
+<footer class="footer" style="background: linear-gradient(180deg, rgba(10,14,26,0) 0%, rgba(10,14,26,0.95) 50%, var(--bg) 100%); border-top: 1px solid var(--border); margin-top: 6rem; animation: slideUp 0.8s ease-out 0.6s both; width: 100%; margin-left: 0; margin-right: 0;">
+  <div class="container-fluid" style="width: 100%; max-width: 100%; margin: 0; padding: 2rem 3rem;">
+    <!-- Main Footer Content -->
+    <div class="row mb-5">
+      <!-- Platform Section -->
+      <div class="col-md-3 col-sm-6 mb-4">
+        <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem;">Platform</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 0.75rem;"><a href="scanner.html" style="color: var(--muted); text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">🔍 Scanner</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="reports.html" style="color: var(--muted); text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">📊 Reports</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="dashboard.html" style="color: var(--muted); text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">📈 Dashboard</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="history.html" style="color: var(--muted); text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">📅 History</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="settings.html" style="color: var(--muted); text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">⚙️ Settings</a></li>
+        </ul>
+      </div>
+
+      <!-- Products Section -->
+      <div class="col-md-3 col-sm-6 mb-4">
+        <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem;">Products</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 0.75rem;"><a href="scanner.html" style="color: var(--muted); text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">Active Vulnerability Scanning</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="scanner.html" style="color: var(--muted); text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">Passive Fingerprinting</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="reports.html" style="color: var(--muted); text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">CVSS Scoring</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="settings.html" style="color: var(--muted); text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">RBAC & User Management</a></li>
+        </ul>
+      </div>
+
+      <!-- Solutions Section -->
+      <div class="col-md-3 col-sm-6 mb-4">
+        <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem;">Solutions</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 0.75rem;"><a href="login.html" style="color: var(--muted); text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">Enterprise</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="login.html" style="color: var(--muted); text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">Small Business</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="login.html" style="color: var(--muted); text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">Security Teams</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="login.html" style="color: var(--muted); text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">Development Teams</a></li>
+        </ul>
+      </div>
+
+      <!-- Resources Section -->
+      <div class="col-md-3 col-sm-6 mb-4">
+        <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem;">Resources</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('📚 Documentation coming soon')" style="color: var(--muted); text-decoration: none; transition: color 0.2s; cursor: pointer;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">Documentation</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('🔌 API Documentation coming soon')" style="color: var(--muted); text-decoration: none; transition: color 0.2s; cursor: pointer;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">API Reference</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('🎓 Blog coming soon')" style="color: var(--muted); text-decoration: none; transition: color 0.2s; cursor: pointer;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">Blog</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('📺 Webinars coming soon')" style="color: var(--muted); text-decoration: none; transition: color 0.2s; cursor: pointer;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">Webinars</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Company & Contact Section -->
+    <div class="row mb-4" style="border-top: 1px solid var(--border); padding-top: 2rem;">
+      <div class="col-md-6 mb-4">
+        <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem;">Company</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('📖 About ZeroThreat')" style="color: var(--muted); text-decoration: none; transition: color 0.2s; cursor: pointer;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">About Us</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('💼 Career opportunities available')" style="color: var(--muted); text-decoration: none; transition: color 0.2s; cursor: pointer;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">Careers</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('📧 Contact: support@zerothreat.com')" style="color: var(--muted); text-decoration: none; transition: color 0.2s; cursor: pointer;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem;">Follow Us</h5>
+        <div style="display: flex; gap: 1rem;">
+          <a href="#" onclick="toast('🐦 Twitter/X @zerothreat')" style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent); text-decoration: none; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 12px rgba(0, 212, 255, 0.3)'" onmouseout="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">𝕏</a>
+          <a href="#" onclick="toast('🔗 LinkedIn /zerothreat')" style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent); text-decoration: none; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 12px rgba(0, 212, 255, 0.3)'" onmouseout="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">in</a>
+          <a href="#" onclick="toast('💻 GitHub @zerothreat')" style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent); text-decoration: none; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 12px rgba(0, 212, 255, 0.3)'" onmouseout="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">⚙</a>
+          <a href="#" onclick="toast('▶️ YouTube /zerothreat')" style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent); text-decoration: none; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 12px rgba(0, 212, 255, 0.3)'" onmouseout="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">▶</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div style="border-top: 1px solid var(--border); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div style="color: var(--muted); font-size: 0.9rem;">
+        © 2026 ZeroThreat®, Inc. All rights reserved.
+      </div>
+      <div style="display: flex; gap: 2rem; flex-wrap: wrap; font-size: 0.9rem;">
+        <a href="#" onclick="toast('📋 Terms & Conditions')" style="color: var(--muted); text-decoration: none; cursor: pointer; transition: color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">Terms & Conditions</a>
+        <a href="#" onclick="toast('🔒 Privacy Policy')" style="color: var(--muted); text-decoration: none; cursor: pointer; transition: color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">Privacy Policy</a>
+        <a href="#" onclick="toast('🍪 Cookie Settings')" style="color: var(--muted); text-decoration: none; cursor: pointer; transition: color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">Cookies</a>
+        <a href="#" onclick="toast('⚖️ Security')" style="color: var(--muted); text-decoration: none; cursor: pointer; transition: color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">Security</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="../assets/js/main.js"></script>
+
+<script>
+// Feature content data
+const featureContent = {
+  scan: {
+    title: '🔍 Active Vulnerability Scanning',
+    sections: [
+      {
+        heading: 'Comprehensive Detection',
+        content: 'Our intelligent scanner detects and exploits vulnerabilities without causing damage:'
+      },
+      {
+        heading: 'Supported Vulnerabilities',
+        list: [
+          'SQL Injection (SQLi) - Detect database manipulation attacks',
+          'Cross-Site Scripting (XSS) - Identify code execution vectors',
+          'Server-Side Request Forgery (SSRF) - Find internal resource access vulnerabilities',
+          'Insecure Direct Object References (IDOR) - Discover authorization flaws',
+          'Missing Security Headers - Detect missing HTTP security configurations'
+        ]
+      },
+      {
+        heading: 'How It Works',
+        content: 'Our engine sends carefully crafted payloads to identify vulnerabilities, analyzes responses, and generates proof-of-concept code. All tests are non-destructive and safe for production environments.'
+      },
+      {
+        heading: 'Quick Start',
+        list: [
+          '1. Create a new scan with target URL',
+          '2. Select scan intensity (Passive, Normal, Aggressive)',
+          '3. Configure scope and exclusions',
+          '4. Start scan - real-time progress tracking',
+          '5. Review detailed findings in reports'
+        ]
+      }
+    ],
+    action: { text: 'Start a Scan', url: 'scanner.html' }
+  },
+  fingerprint: {
+    title: '🔬 Passive Fingerprinting',
+    sections: [
+      {
+        heading: 'Technology Identification',
+        content: 'Identify the complete tech stack of any web application without sending suspicious requests.'
+      },
+      {
+        heading: 'Detected Technologies',
+        list: [
+          'Web Servers - Apache, Nginx, Microsoft IIS, Lighttpd',
+          'Frameworks - Django, Flask, Express.js, Spring, Laravel',
+          'CMS Platforms - WordPress, Joomla, Drupal, Magento',
+          'Libraries & Versions - jQuery, Bootstrap, React, Vue.js',
+          'Programming Languages - PHP, Python, Java, Node.js',
+          'Frontend Tools - Build systems, package managers, transpilers'
+        ]
+      },
+      {
+        heading: 'Why Fingerprinting Matters',
+        content: 'Understanding an application\'s technology stack helps identify known vulnerabilities, EOL software, and potential weak links in the architecture. All detection is passive and leaves no footprint.'
+      },
+      {
+        heading: 'Detection Methods',
+        list: [
+          'HTTP Headers Analysis',
+          'HTML Source Code Patterns',
+          'Error Message Analysis',
+          'Cookie Signatures',
+          'JavaScript Framework Detection',
+          'CSS Framework Identification'
+        ]
+      }
+    ],
+    action: { text: 'View Latest Reports', url: 'reports.html' }
+  },
+  cvss: {
+    title: '📊 CVSS v3.1 Reports',
+    sections: [
+      {
+        heading: 'Professional Risk Assessment',
+        content: 'Every vulnerability is scored using the industry-standard CVSS v3.1 framework for accurate severity assessment.'
+      },
+      {
+        heading: 'Report Contents',
+        list: [
+          'Executive Summary - High-level overview for decision makers',
+          'CVSS Scores - Base, Temporal, and Environmental metrics',
+          'Vulnerability Details - Description, impact, and exploitation information',
+          'Proof of Concept - Step-by-step reproduction guide',
+          'Remediation Steps - Actionable fix guidance',
+          'References - Links to CVE details and security advisories'
+        ]
+      },
+      {
+        heading: 'Export Formats',
+        list: [
+          'HTML - Interactive web reports with charts and graphs',
+          'PDF - Professional printable reports',
+          'JSON - Machine-readable format for integration',
+          'CSV - Spreadsheet format for tracking and analysis'
+        ]
+      },
+      {
+        heading: 'Report Analysis',
+        content: 'View detailed metrics including Attack Vector, Attack Complexity, Required Privileges, User Interaction, and more. Understand the real business impact of each vulnerability.'
+      }
+    ],
+    action: { text: 'Generate Report', url: 'reports.html' }
+  },
+  history: {
+    title: '📅 Scan Scheduling & History',
+    sections: [
+      {
+        heading: 'Automated Security Monitoring',
+        content: 'Schedule recurring scans to continuously monitor your applications\' security posture.'
+      },
+      {
+        heading: 'Scheduling Features',
+        list: [
+          'One-time scans - Run immediately or schedule for later',
+          'Recurring scans - Daily, weekly, monthly, or custom intervals',
+          'Scan templates - Save configurations for consistent testing',
+          'Notifications - Email alerts on new vulnerabilities',
+          'Timezone support - Schedule in your local timezone'
+        ]
+      },
+      {
+        heading: 'History & Comparison',
+        list: [
+          'View all past scans with results and timestamps',
+          'Compare reports between scans to track fixes',
+          'Identify trends - Are vulnerabilities increasing or decreasing?',
+          'Audit trail - Who ran scans and when',
+          'Vulnerability lifecycle - Track fix status over time'
+        ]
+      },
+      {
+        heading: 'Compliance Tracking',
+        content: 'Maintain complete audit trails for compliance requirements (PCI-DSS, HIPAA, SOC 2). Prove continuous security monitoring with detailed scan history.'
+      }
+    ],
+    action: { text: 'View Scan History', url: 'history.html' }
+  },
+  dashboard: {
+    title: '📈 Live Dashboard',
+    sections: [
+      {
+        heading: 'Real-Time Security Intelligence',
+        content: 'Track your security metrics at a glance with our comprehensive live dashboard.'
+      },
+      {
+        heading: 'Dashboard Widgets',
+        list: [
+          'Scan Progress - Live status of running scans with percentage complete',
+          'Vulnerability Trends - Charts showing vulnerabilities over time',
+          'Risk Distribution - Pie charts by severity (Critical, High, Medium, Low)',
+          'Top Vulnerabilities - Most common issues found across all targets',
+          'Remediation Status - How many issues are fixed vs. open',
+          'Team Activity - Recent scans and actions by team members'
+        ]
+      },
+      {
+        heading: 'Key Metrics Tracked',
+        list: [
+          'Total Vulnerabilities Found - All-time count',
+          'Critical Issues - Requires immediate attention',
+          'Average CVSS Score - Overall risk level',
+          'Scan Success Rate - How many scans completed successfully',
+          'Time to Fix - Average time to remediate vulnerabilities',
+          'Coverage - Total targets monitored'
+        ]
+      },
+      {
+        heading: 'Customization',
+        content: 'Customize your dashboard by adding/removing widgets, setting alert thresholds, and choosing your preferred metrics. Each team member can have their own dashboard view.'
+      }
+    ],
+    action: { text: 'Go to Dashboard', url: 'dashboard.html' }
+  },
+  rbac: {
+    title: '⚙️ RBAC & Safe Scanning',
+    sections: [
+      {
+        heading: 'Enterprise-Grade Access Control',
+        content: 'Fine-grained role-based access control ensures proper authorization and audit trails.'
+      },
+      {
+        heading: 'Available Roles',
+        list: [
+          'Admin - Full access to all features, user management, and settings',
+          'Analyst - Create and run scans, view reports, manage targets',
+          'Viewer - Read-only access to reports and dashboards',
+          'Custom Roles - Define your own permission sets'
+        ]
+      },
+      {
+        heading: 'Scan Safety Modes',
+        list: [
+          'Passive Mode - Only reads public information, zero footprint',
+          'Normal Mode - Standard vulnerability testing, safe for most apps',
+          'Aggressive Mode - Intensive testing for penetration testing',
+          'Custom Scope - Include/exclude URLs and parameters',
+          'Rate Limiting - Prevent server overload during scans'
+        ]
+      },
+      {
+        heading: 'Security Features',
+        list: [
+          'Two-Factor Authentication - Protect admin accounts',
+          'Audit Logs - Track all user actions',
+          'IP Whitelisting - Restrict access by source IP',
+          'API Keys - Secure programmatic access',
+          'Session Management - Control active sessions',
+          'Compliance Reporting - Generate audit trails for regulators'
+        ]
+      }
+    ],
+    action: { text: 'Manage Users', url: 'settings.html' }
+  }
+};
+
+function showFeatureModal(feature) {
+  const modal = document.getElementById('featureModal');
+  const contentDiv = document.getElementById('featureContent');
+  const data = featureContent[feature];
+  
+  if (!data) return;
+  
+  let html = `<h2 style="color:var(--accent);margin-bottom:1.5rem;font-size:1.4rem;">${data.title}</h2>`;
+  
+  data.sections.forEach(section => {
+    html += `<div style="margin-bottom:1.5rem;">`;
+    if (section.heading) {
+      html += `<h3 style="color:var(--text);font-size:1.1rem;margin-bottom:0.5rem;font-weight:600;">${section.heading}</h3>`;
+    }
+    if (section.list) {
+      html += `<ul style="list-style:none;padding:0;margin:0;">`;
+      section.list.forEach(item => {
+        html += `<li style="padding:0.4rem 0;color:var(--muted);border-left:2px solid var(--accent);padding-left:0.8rem;">${item}</li>`;
+      });
+      html += `</ul>`;
+    }
+    if (section.content) {
+      html += `<p style="color:var(--muted);line-height:1.6;margin:0;">${section.content}</p>`;
+    }
+    html += `</div>`;
+  });
+  
+  if (data.action) {
+    html += `<div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">`;
+    html += `<button class="btn btn-primary" onclick="location.href='${data.action.url}'" style="width:100%;padding:12px;font-weight:600;">${data.action.text} →</button>`;
+    html += `</div>`;
+  }
+  
+  contentDiv.innerHTML = html;
+  modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeFeatureModal() {
+  const modal = document.getElementById('featureModal');
+  modal.style.display = 'none';
+  document.body.style.overflow = 'auto';
+}
+
+// Close modal when clicking outside
+document.addEventListener('DOMContentLoaded', function() {
+  const modal = document.getElementById('featureModal');
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) {
+      closeFeatureModal();
+    }
+  });
+});
+
+// Close modal with Escape key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeFeatureModal();
+  }
+});
+
+// Initialize home page with user profile
+window.addEventListener('load', function() {
+  const userData = JSON.parse(localStorage.getItem('zerothreat_user'));
+  
+  if(userData && userData.email){
+    // User is logged in - shield visual remains for better design
+    document.querySelector('.hero-content'). style.position = 'relative';
+  }
+});
+
+// Smooth scroll animation
+document.addEventListener('scroll', function() {
+  const cards = document.querySelectorAll('.feat-card');
+  const scrollY = window.scrollY;
+  
+  cards.forEach((card, index) => {
+    const cardTop = card.getBoundingClientRect().top;
+    const windowHeight = window.innerHeight;
+    
+    if (cardTop < windowHeight * 0.8) {
+      card.style.opacity = '1';
+      card.style.transform = `translateY(0px) scale(1)`;
+    } else {
+      card.style.opacity = '0.3';
+      card.style.transform = `translateY(50px) scale(0.95)`;
+    }
+  });
+  
+  // Parallax effect for hero
+  const hero = document.querySelector('.hero-visual');
+  if (hero) {
+    hero.style.transform = `translateY(${scrollY * 0.3}px)`;
+  }
+});
+
+// Enhanced button hover effects
+document.querySelectorAll('.btn').forEach(btn => {
+  btn.addEventListener('mousemove', (e) => {
+    const rect = btn.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    btn.style.setProperty('--mouse-x', x + 'px');
+    btn.style.setProperty('--mouse-y', y + 'px');
+  });
+});
+</script>
+</body>
+</html>

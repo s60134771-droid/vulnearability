@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>History - ZeroThreat</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<style>
+  .card { border: 1px solid var(--border) !important; background: var(--card) !important; color: var(--text) !important; }
+  .card-header { background: var(--bg2) !important; border-bottom: 1px solid var(--border) !important; color: var(--text) !important; }
+  .table { color: var(--text) !important; }
+  .table thead th { border-bottom: 2px solid var(--border) !important; color: var(--accent) !important; background: var(--bg2) !important; }
+  .table tbody tr { border-bottom: 1px solid var(--border) !important; }
+  .table tbody tr:hover { background: var(--bg2) !important; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)) !important; border: none !important; }
+  .btn-primary:hover { opacity: 0.85 !important; }
+  .nav-tabs .nav-link { color: var(--text) !important; border-color: var(--border) !important; }
+  .nav-tabs .nav-link.active { color: var(--accent) !important; border-bottom-color: var(--accent) !important; background: transparent !important; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo" onclick="location.href='home.html'">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><polygon points="14,2 26,8 26,20 14,26 2,20 2,8" fill="none" stroke="#00d4ff" stroke-width="2"/><polygon points="14,7 21,11 21,17 14,21 7,17 7,11" fill="#00d4ff22" stroke="#7c3aed" stroke-width="1.5"/><circle cx="14" cy="14" r="3" fill="#00d4ff"/></svg>
+    <span>Zero<span>Threat</span></span>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link" onclick="location.href='home.html'">Home</button>
+    <button class="nav-link" onclick="location.href='reports.html'">Reports</button>
+    <button class="nav-link active" onclick="location.href='history.html'">History</button>
+    <button class="nav-link" onclick="location.href='dashboard.html'">Dashboard</button>
+    <button class="nav-link" onclick="location.href='settings.html'">Settings</button>
+    <button class="nav-link" onclick="location.href='contact.html'">Contact</button>
+  </div>
+  <div class="nav-right">
+    <button class="btn btn-outline" onclick="location.href='login.html'" id="login-btn">Login</button>
+    <button class="btn btn-primary" onclick="location.href='reports.html'">View Reports</button>
+  </div>
+</nav>
+
+<div id="page-history" class="page active" style="padding-top: 80px; background: var(--bg);">
+  <div class="container-fluid p-4">
+    <!-- Header -->
+    <div class="mb-4">
+      <h1 class="display-5 fw-bold mb-2">Scan History</h1>
+      <p class="text-muted">View all security assessments and scheduled scans</p>
+    </div>
+
+    <!-- Tabs -->
+    <ul class="nav nav-tabs mb-4" role="tablist">
+      <li class="nav-item">
+        <a class="nav-link active" id="past-tab" data-bs-toggle="tab" href="#past-scans" role="tab">📋 Past Scans</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="scheduled-tab" data-bs-toggle="tab" href="#scheduled-scans" role="tab">⏰ Scheduled</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="compare-tab" data-bs-toggle="tab" href="#compare-scans" role="tab">📊 Compare Scans</a>
+      </li>
+    </ul>
+
+    <!-- Tab Content -->
+    <div class="tab-content">
+      <!-- Past Scans Tab -->
+      <div id="past-scans" class="tab-pane fade show active">
+        <div class="card shadow-sm border-0">
+          <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+              <thead>
+                <tr>
+                  <th>Target</th>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th>Duration</th>
+                  <th>Status</th>
+                  <th>Findings</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>api.company.com</code></td>
+                  <td>Apr 14, 2:30pm</td>
+                  <td><span class="badge bg-info">Full Scan</span></td>
+                  <td>4m 23s</td>
+                  <td><span class="badge bg-success">Completed</span></td>
+                  <td><span class="badge bg-danger">12</span></td>
+                  <td><button class="btn btn-sm btn-outline-primary" onclick="toast('✓ Report opened')">View</button></td>
+                </tr>
+                <tr>
+                  <td><code>web.company.com</code></td>
+                  <td>Apr 13, 11:15am</td>
+                  <td><span class="badge bg-info">Quick Scan</span></td>
+                  <td>1m 45s</td>
+                  <td><span class="badge bg-success">Completed</span></td>
+                  <td><span class="badge" style="background: #ff8844;">8</span></td>
+                  <td><button class="btn btn-sm btn-outline-primary" onclick="toast('✓ Report opened')">View</button></td>
+                </tr>
+                <tr>
+                  <td><code>staging.company.com</code></td>
+                  <td>Apr 12, 6:45pm</td>
+                  <td><span class="badge bg-info">Deep Scan</span></td>
+                  <td>12m 10s</td>
+                  <td><span class="badge bg-success">Completed</span></td>
+                  <td><span class="badge" style="background: #ffbb44;">5</span></td>
+                  <td><button class="btn btn-sm btn-outline-primary" onclick="toast('✓ Report opened')">View</button></td>
+                </tr>
+                <tr>
+                  <td><code>admin.company.com</code></td>
+                  <td>Apr 11, 3:20pm</td>
+                  <td><span class="badge bg-info">Full Scan</span></td>
+                  <td>5m 56s</td>
+                  <td><span class="badge bg-success">Completed</span></td>
+                  <td><span class="badge bg-danger">15</span></td>
+                  <td><button class="btn btn-sm btn-outline-primary" onclick="toast('✓ Report opened')">View</button></td>
+                </tr>
+                <tr>
+                  <td><code>api.company.com</code></td>
+                  <td>Apr 10, 9:00am</td>
+                  <td><span class="badge bg-info">Full Scan</span></td>
+                  <td>4m 8s</td>
+                  <td><span class="badge bg-success">Completed</span></td>
+                  <td><span class="badge bg-danger">14</span></td>
+                  <td><button class="btn btn-sm btn-outline-primary" onclick="toast('✓ Report opened')">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scheduled Scans Tab -->
+      <div id="scheduled-scans" class="tab-pane fade">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div>
+                    <h5 class="mb-1">api.company.com</h5>
+                    <small class="text-muted">Next: Tomorrow at 2:00 AM</small>
+                  </div>
+                  <span class="badge bg-primary">Daily</span>
+                </div>
+                <div class="mb-3">
+                  <small class="text-muted d-block">Type: Full Scan</small>
+                  <small class="text-muted">Last run: 12 findings</small>
+                </div>
+                <button class="btn btn-sm btn-outline-primary" onclick="toast('✓ Schedule updated')">Edit Schedule</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div>
+                    <h5 class="mb-1">web.company.com</h5>
+                    <small class="text-muted">Next: Sunday at 1:00 AM</small>
+                  </div>
+                  <span class="badge bg-primary">Weekly</span>
+                </div>
+                <div class="mb-3">
+                  <small class="text-muted d-block">Type: Quick Scan</small>
+                  <small class="text-muted">Last run: 8 findings</small>
+                </div>
+                <button class="btn btn-sm btn-outline-primary" onclick="toast('✓ Schedule updated')">Edit Schedule</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compare Scans Tab -->
+      <div id="compare-scans" class="tab-pane fade">
+        <div class="card shadow-sm border-0 mb-4">
+          <div class="card-body">
+            <div class="row g-3 align-items-end">
+              <div class="col-md-4">
+                <label class="form-label small text-muted">Scan 1:</label>
+                <select class="form-select" onchange="toast('✓ Comparison updated')">
+                  <option selected>Apr 14 - api.company.com (12 findings)</option>
+                  <option>Apr 13 - web.company.com (8 findings)</option>
+                </select>
+              </div>
+              <div class="col-md-4 text-center">
+                <span class="text-muted">VS</span>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small text-muted">Scan 2:</label>
+                <select class="form-select" onchange="toast('✓ Comparison updated')">
+                  <option selected>Apr 10 - api.company.com (14 findings)</option>
+                  <option>Apr 12 - staging.company.com (5 findings)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm border-0" style="border-left: 4px solid #10b981 !important;">
+              <div class="card-body">
+                <h5 class="mb-2" style="color: #10b981;">✅ Fixed Issues</h5>
+                <h3 class="mb-1">2</h3>
+                <small class="text-muted">SQL Injection, XSS</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm border-0" style="border-left: 4px solid #ff8844 !important;">
+              <div class="card-body">
+                <h5 class="mb-2" style="color: #ff8844;">⚠️ New Issues</h5>
+                <h3 class="mb-1">0</h3>
+                <small class="text-muted">None</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm border-0" style="border-left: 4px solid #00d4ff !important;">
+              <div class="card-body">
+                <h5 class="mb-2" style="color: #00d4ff;">📊 Unchanged</h5>
+                <h3 class="mb-1">10</h3>
+                <small class="text-muted">Critical: 3, High: 5, Medium: 2</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+        </select>
+      </div>
+      <div style="text-align:center;color:var(--muted);">VS</div>
+      <div class="compare-select">
+        <label>Scan 2:</label>
+        <select onchange="toast('✓ Comparison updated')">
+          <option>Apr 10 - api.company.com (14 findings)</option>
+          <option>Apr 12 - staging.company.com (5 findings)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="compare-results">
+      <div class="compare-item improved">
+<div id="toast" style="position:fixed;bottom:24px;right:24px;background:#141c33;border:1px solid var(--accent);color:var(--text);padding:12px 20px;border-radius:10px;font-size:13px;z-index:999;display:none;max-width:300px;"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="../assets/js/main.js"></script>
+
+<script>
+// Load scan data from localStorage
+function loadScanHistory() {
+  const scans = JSON.parse(localStorage.getItem('scans') || '[]');
+  if (scans.length > 0) {
+    const tbody = document.querySelector('table tbody');
+    if (tbody) {
+      // Clear existing rows
+      tbody.innerHTML = '';
+      
+      // Add scan data from localStorage
+      scans.forEach(scan => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td><code>${scan.url}</code></td>
+          <td>${scan.timestamp}</td>
+          <td><span class="badge bg-info">${scan.type}</span></td>
+          <td>${scan.duration}</td>
+          <td><span class="badge bg-success">Completed</span></td>
+          <td><span class="badge bg-danger">${scan.critical + scan.high}</span></td>
+          <td><button class="btn btn-sm btn-outline-primary" onclick="location.href='reports.html'">View</button></td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+  }
+}
+
+// Load on page load
+document.addEventListener('DOMContentLoaded', loadScanHistory);
+</script>
+
+<!-- Footer -->
+<footer class="footer" style="background: linear-gradient(180deg, rgba(10,14,26,0) 0%, rgba(10,14,26,0.95) 50%, var(--bg) 100%); border-top: 1px solid var(--border); margin-top: 6rem;">
+  <div class="container-fluid px-4 py-5" style="max-width: 1400px; margin: 0 auto;">
+    <div class="row mb-5">
+      <div class="col-md-3 col-sm-6 mb-4">
+        <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem;">Platform</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 0.75rem;"><a href="scanner.html" style="color: var(--muted); text-decoration: none;">🔍 Scanner</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="reports.html" style="color: var(--muted); text-decoration: none;">📊 Reports</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="dashboard.html" style="color: var(--muted); text-decoration: none;">📈 Dashboard</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="history.html" style="color: var(--muted); text-decoration: none;">📅 History</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="settings.html" style="color: var(--muted); text-decoration: none;">⚙️ Settings</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3 col-sm-6 mb-4">
+        <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem;">Products</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 0.75rem;"><a href="reports.html" style="color: var(--muted); text-decoration: none;">Active Vulnerability Scanning</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="reports.html" style="color: var(--muted); text-decoration: none;">Passive Fingerprinting</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="reports.html" style="color: var(--muted); text-decoration: none;">CVSS Scoring</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="settings.html" style="color: var(--muted); text-decoration: none;">RBAC & User Management</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3 col-sm-6 mb-4">
+        <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem;">Solutions</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 0.75rem;"><a href="login.html" style="color: var(--muted); text-decoration: none;">Enterprise</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="login.html" style="color: var(--muted); text-decoration: none;">Small Business</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="login.html" style="color: var(--muted); text-decoration: none;">Security Teams</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="login.html" style="color: var(--muted); text-decoration: none;">Development Teams</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3 col-sm-6 mb-4">
+        <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem;">Resources</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('📚 Documentation coming soon')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Documentation</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('🔌 API Documentation coming soon')" style="color: var(--muted); text-decoration: none; cursor: pointer;">API Reference</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('🎓 Blog coming soon')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Blog</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('📺 Webinars coming soon')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Webinars</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="row mb-4" style="border-top: 1px solid var(--border); padding-top: 2rem;">
+      <div class="col-md-6 mb-4">
+        <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem;">Company</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('📖 About ZeroThreat')" style="color: var(--muted); text-decoration: none; cursor: pointer;">About Us</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('💼 Career opportunities available')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Careers</a></li>
+          <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('📧 Contact: support@zerothreat.com')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-md-6 mb-4">
+        <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem;">Follow Us</h5>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <a href="https://x.com/zerothreat" target="_blank" title="Twitter/X" style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent); text-decoration: none; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 12px rgba(0, 212, 255, 0.3)'" onmouseout="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">𝕏</a>
+          <a href="https://linkedin.com/company/zerothreat" target="_blank" title="LinkedIn" style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent); text-decoration: none; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 12px rgba(0, 212, 255, 0.3)'" onmouseout="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">in</a>
+          <a href="https://instagram.com/zerothreat" target="_blank" title="Instagram" style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent); text-decoration: none; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 12px rgba(0, 212, 255, 0.3)'" onmouseout="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">📷</a>
+          <a href="https://facebook.com/zerothreat" target="_blank" title="Facebook" style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent); text-decoration: none; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 12px rgba(0, 212, 255, 0.3)'" onmouseout="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">f</a>
+          <a href="https://github.com/zerothreat" target="_blank" title="GitHub" style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent); text-decoration: none; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 12px rgba(0, 212, 255, 0.3)'" onmouseout="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">⚙</a>
+          <a href="https://youtube.com/@zerothreat" target="_blank" title="YouTube" style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent); text-decoration: none; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 12px rgba(0, 212, 255, 0.3)'" onmouseout="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">▶</a>
+          <a href="https://play.google.com/store/apps/details?id=com.zerothreat" target="_blank" title="Google Play Store" style="width: 40px; height: 40px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent); text-decoration: none; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 0 12px rgba(0, 212, 255, 0.3)'" onmouseout="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">⊙</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top: 1px solid var(--border); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div style="color: var(--muted); font-size: 0.9rem;">© 2026 ZeroThreat®, Inc. All rights reserved.</div>
+      <div style="display: flex; gap: 2rem; flex-wrap: wrap; font-size: 0.9rem;">
+        <a href="#" onclick="toast('📋 Terms & Conditions')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Terms & Conditions</a>
+        <a href="#" onclick="toast('🔒 Privacy Policy')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Privacy Policy</a>
+        <a href="#" onclick="toast('🍪 Cookie Settings')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Cookies</a>
+        <a href="#" onclick="toast('⚖️ Security')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Security</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
